@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Environment and credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Local data and backups
+*.csv
+*.parquet
+*.zip
+*.pbix
+
+# Development tools
+.vscode/
+.idea/
