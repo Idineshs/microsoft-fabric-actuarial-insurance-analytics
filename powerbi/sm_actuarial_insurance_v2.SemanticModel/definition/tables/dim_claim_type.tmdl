@@ -1,0 +1,30 @@
+table dim_claim_type
+	lineageTag: 88a0ce7d-6c5f-429c-8e6e-bf53285d9da9
+	sourceLineageTag: [gold].[dim_claim_type]
+
+	column claim_type_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a9c27e1-625f-41f6-b384-02d2dc2acb64
+		sourceLineageTag: claim_type_key
+		summarizeBy: none
+		sourceColumn: claim_type_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column claim_type
+		dataType: string
+		lineageTag: 731ab649-4cd3-49a6-994a-a89f1114d1a4
+		sourceLineageTag: claim_type
+		summarizeBy: none
+		sourceColumn: claim_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_claim_type = entity
+		mode: directLake
+		source
+			entityName: dim_claim_type
+			schemaName: gold
+			expressionSource: 'DirectLake - lh_actuarial'
+

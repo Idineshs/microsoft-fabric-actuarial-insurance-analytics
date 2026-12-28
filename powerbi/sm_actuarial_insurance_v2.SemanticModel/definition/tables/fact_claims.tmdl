@@ -1,0 +1,102 @@
+table fact_claims
+	lineageTag: f4538e28-bf22-4c23-b6bf-98ac68987bcd
+	sourceLineageTag: [gold].[fact_claims]
+
+	measure 'Total Claims' =
+			
+			SUM ( fact_claims[claim_count] )
+		formatString: #,0
+		lineageTag: 9e43dc49-1a27-41c0-9c70-ad53737e1ef1
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Total Claim Amount' =
+			
+			SUM ( fact_claims[claim_amount] )
+		formatString: #,0.00
+		lineageTag: faef49cc-e7b2-4283-bedd-20fae88c0aa6
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Claim Severity' =
+			
+			DIVIDE (
+			    [Total Claim Amount],
+			    [Total Claims]
+			)
+		formatString: #,0.00
+		lineageTag: 43df8435-dec3-4dd7-9e26-7e0fa5adf019
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	column record_id
+		dataType: string
+		lineageTag: ecd6567a-fb21-4631-bad2-8d51068ef072
+		sourceLineageTag: record_id
+		summarizeBy: none
+		sourceColumn: record_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_key
+		dataType: string
+		lineageTag: 48b411bf-7433-4e2b-b777-0f33076007c7
+		sourceLineageTag: vehicle_key
+		summarizeBy: none
+		sourceColumn: vehicle_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_key
+		dataType: string
+		lineageTag: 9ef69dca-f2f1-462b-9926-0704a8be01e0
+		sourceLineageTag: geography_key
+		summarizeBy: none
+		sourceColumn: geography_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column claim_type_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c59f4d91-e51d-4ecc-8d5c-31ef5fc87031
+		sourceLineageTag: claim_type_key
+		summarizeBy: none
+		sourceColumn: claim_type_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column claim_count
+		dataType: int64
+		formatString: 0
+		lineageTag: da78d1db-2366-4daf-8848-37664a8ec2c3
+		sourceLineageTag: claim_count
+		summarizeBy: sum
+		sourceColumn: claim_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column claim_amount
+		dataType: double
+		lineageTag: 0d3a0789-af37-4671-836d-544830478063
+		sourceLineageTag: claim_amount
+		summarizeBy: sum
+		sourceColumn: claim_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_claims = entity
+		mode: directLake
+		source
+			entityName: fact_claims
+			schemaName: gold
+			expressionSource: 'DirectLake - lh_actuarial'
+

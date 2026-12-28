@@ -1,0 +1,198 @@
+table dim_geography_enriched
+	lineageTag: 3a521998-1bc9-4bdf-a471-fb602232aab5
+	sourceLineageTag: [gold].[dim_geography_enriched]
+
+	column geography_key
+		dataType: string
+		lineageTag: 1fe5e1f1-e34d-43e6-8e3a-8de9440caba9
+		sourceLineageTag: geography_key
+		summarizeBy: none
+		sourceColumn: geography_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 5a6ea13e-d5b0-45f8-8bb1-0cea0c4fc76c
+		sourceLineageTag: city
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_code
+		dataType: string
+		lineageTag: 8ff61499-a0c7-4e6d-ab4c-d0bfc8a854de
+		sourceLineageTag: city_code
+		summarizeBy: none
+		sourceColumn: city_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column area
+		dataType: string
+		lineageTag: 4a6f4b3d-f069-4748-8a5d-03889d193e0e
+		sourceLineageTag: area
+		summarizeBy: none
+		sourceColumn: area
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 445e833d-b588-4b84-af58-19f52f3a3f8c
+		sourceLineageTag: state
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_code
+		dataType: string
+		lineageTag: e8d334d6-37ea-444e-8de4-c5ed7031eca2
+		sourceLineageTag: state_code
+		summarizeBy: none
+		sourceColumn: state_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column missing_city_code
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 718e3820-153c-485f-8ad1-b50c45cac763
+		sourceLineageTag: missing_city_code
+		summarizeBy: none
+		sourceColumn: missing_city_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column ibge_state_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 4cef811e-affe-4607-9784-0f1795a25187
+		sourceLineageTag: ibge_state_id
+		summarizeBy: sum
+		sourceColumn: ibge_state_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ibge_state_name
+		dataType: string
+		lineageTag: 715a00da-9ddb-4440-bb22-8355964b7c90
+		sourceLineageTag: ibge_state_name
+		summarizeBy: none
+		sourceColumn: ibge_state_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_id
+		dataType: int64
+		formatString: 0
+		lineageTag: acab3641-650e-42b0-a799-d3a387d0bcab
+		sourceLineageTag: region_id
+		summarizeBy: sum
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_code
+		dataType: string
+		lineageTag: 9f6b87f9-0fba-4561-94ce-cf0f2b9afff7
+		sourceLineageTag: region_code
+		summarizeBy: none
+		sourceColumn: region_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_name
+		dataType: string
+		lineageTag: 5241843b-aabb-45b2-9719-49014367a68c
+		sourceLineageTag: region_name
+		summarizeBy: none
+		sourceColumn: region_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column ibge_municipality_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ba15e534-4ed9-40db-9553-8600b5b7bb0d
+		sourceLineageTag: ibge_municipality_id
+		summarizeBy: sum
+		sourceColumn: ibge_municipality_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ibge_municipality_name
+		dataType: string
+		lineageTag: 98a75940-457c-4dd5-a8ce-25f7df1afa86
+		sourceLineageTag: ibge_municipality_name
+		summarizeBy: none
+		sourceColumn: ibge_municipality_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column matching_status
+		dataType: string
+		lineageTag: 8f060a60-cab7-4053-b193-b387bfc1c080
+		sourceLineageTag: matching_status
+		summarizeBy: none
+		sourceColumn: matching_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_code_recovered
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f17c8e74-086e-4e4e-ab36-a4b6f1d1f7b2
+		sourceLineageTag: city_code_recovered
+		summarizeBy: none
+		sourceColumn: city_code_recovered
+
+		annotation SummarizationSetBy = Automatic
+
+	column requires_review
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 07db2960-76f4-444b-b830-70e6b472c7dd
+		sourceLineageTag: requires_review
+		summarizeBy: none
+		sourceColumn: requires_review
+
+		annotation SummarizationSetBy = Automatic
+
+	column enrichment_source
+		dataType: string
+		lineageTag: c1a06b5b-5356-42ae-91cd-b5a9065848dc
+		sourceLineageTag: enrichment_source
+		summarizeBy: none
+		sourceColumn: enrichment_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column run_id
+		dataType: string
+		lineageTag: 2c8e6e48-c4ab-4ad4-add1-3ed4aa502e60
+		sourceLineageTag: run_id
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column gold_load_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7b818cec-74d0-4155-b8a7-19c46b303be0
+		sourceLineageTag: gold_load_timestamp
+		summarizeBy: none
+		sourceColumn: gold_load_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_geography_enriched = entity
+		mode: directLake
+		source
+			entityName: dim_geography_enriched
+			schemaName: gold
+			expressionSource: 'DirectLake - lh_actuarial'
+

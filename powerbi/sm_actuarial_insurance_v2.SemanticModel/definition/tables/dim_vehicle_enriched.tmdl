@@ -1,0 +1,138 @@
+table dim_vehicle_enriched
+	lineageTag: b7ca493e-7f43-4081-8c27-bfeb5f383816
+	sourceLineageTag: [gold].[dim_vehicle_enriched]
+
+	column vehicle_key
+		dataType: string
+		lineageTag: 78acd823-8e51-463b-be7d-b390b715267e
+		sourceLineageTag: vehicle_key
+		summarizeBy: none
+		sourceColumn: vehicle_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_group
+		dataType: string
+		lineageTag: f2f40b2a-c0a0-4bba-81c3-3d67848fb391
+		sourceLineageTag: vehicle_group
+		summarizeBy: none
+		sourceColumn: vehicle_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_model
+		dataType: string
+		lineageTag: 06a6514b-a7f0-4c5b-804d-04bb2e44ff13
+		sourceLineageTag: vehicle_model
+		summarizeBy: none
+		sourceColumn: vehicle_model
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_year
+		dataType: int64
+		formatString: 0
+		lineageTag: d4870e17-d326-4856-a7bd-e27c2a148233
+		sourceLineageTag: vehicle_year
+		summarizeBy: sum
+		sourceColumn: vehicle_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_age
+		dataType: int64
+		formatString: 0
+		lineageTag: d54d7c6d-a2db-4942-8768-c2a2ec7aebae
+		sourceLineageTag: vehicle_age
+		summarizeBy: sum
+		sourceColumn: vehicle_age
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_group_clean
+		dataType: string
+		lineageTag: 68abce15-6f3d-4593-a1f2-a7bdb88ae862
+		sourceLineageTag: vehicle_group_clean
+		summarizeBy: none
+		sourceColumn: vehicle_group_clean
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_model_clean
+		dataType: string
+		lineageTag: 887c16a0-3214-4651-a281-989787a423f7
+		sourceLineageTag: vehicle_model_clean
+		summarizeBy: none
+		sourceColumn: vehicle_model_clean
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_age_band
+		dataType: string
+		lineageTag: db9eeed2-db05-4eab-b192-c6f357b88e98
+		sourceLineageTag: vehicle_age_band
+		summarizeBy: none
+		sourceColumn: vehicle_age_band
+		sortByColumn: vehicle_age_band_sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_age_band_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e933aab-60fe-4fb8-9c52-6a616f90c395
+		sourceLineageTag: vehicle_age_band_sort
+		summarizeBy: sum
+		sourceColumn: vehicle_age_band_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column missing_vehicle_group
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5617bc28-b3fe-4437-af6f-012025bcf0d1
+		sourceLineageTag: missing_vehicle_group
+		summarizeBy: none
+		sourceColumn: missing_vehicle_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column missing_vehicle_model
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ca2435d0-d2d3-41c7-8939-f6bc16631470
+		sourceLineageTag: missing_vehicle_model
+		summarizeBy: none
+		sourceColumn: missing_vehicle_model
+
+		annotation SummarizationSetBy = Automatic
+
+	column missing_vehicle_age
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e4454ee4-eb95-4adc-ad3b-11fe5d7c343a
+		sourceLineageTag: missing_vehicle_age
+		summarizeBy: none
+		sourceColumn: missing_vehicle_age
+
+		annotation SummarizationSetBy = Automatic
+
+	column gold_load_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1d963e20-5cde-459a-ab08-2c300655bbb2
+		sourceLineageTag: gold_load_timestamp
+		summarizeBy: none
+		sourceColumn: gold_load_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_vehicle_enriched = entity
+		mode: directLake
+		source
+			entityName: dim_vehicle_enriched
+			schemaName: gold
+			expressionSource: 'DirectLake - lh_actuarial'
+

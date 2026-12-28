@@ -1,0 +1,185 @@
+table fact_insurance
+	lineageTag: 4a9eda4a-e96c-4774-a610-4d0b2835c0bb
+	sourceLineageTag: [gold].[fact_insurance]
+
+	measure 'Total Premium' =
+			
+			SUM ( fact_insurance[total_premium] )
+		formatString: #,0.00
+		lineageTag: 04403d6d-7c42-4f43-89e2-d71b5ee49a52
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Total Exposure' =
+			
+			SUM ( fact_insurance[total_exposure] )
+		formatString: #,0.00
+		lineageTag: ff5c3edb-485a-45ee-89c7-76afc933c893
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Loss Ratio' =
+			
+			DIVIDE (
+			    [Total Claim Amount],
+			    [Total Premium]
+			)
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: 6f27a469-d31a-4f52-a9b5-96912ff67aa5
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Claim Frequency' =
+			
+			DIVIDE (
+			    [Total Claims],
+			    [Total Exposure]
+			)
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: d9bcbf2a-d26f-4f37-809e-fe761309172f
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Pure Premium' =
+			
+			DIVIDE (
+			    [Total Claim Amount],
+			    [Total Exposure]
+			)
+		formatString: #,0.00
+		lineageTag: 6232530a-d569-4405-a3d3-27cf3e027bd0
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Unknown Vehicle Premium' =
+			
+			CALCULATE(
+			    [Total Premium],
+			    dim_vehicle_enriched[missing_vehicle_group] = TRUE()
+			)
+		formatString: 0.00
+		lineageTag: f5e6639f-66e1-4bdc-be8b-4d62ceb074cb
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Unknown Vehicle Premium %' =
+			
+			DIVIDE(
+			    [Unknown Vehicle Premium],
+			    [Total Premium]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 7d431762-7f4f-4829-bbb4-d3f20c2be286
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	column record_id
+		dataType: string
+		lineageTag: f56980cb-f491-46ab-962b-bad929541911
+		sourceLineageTag: record_id
+		summarizeBy: none
+		sourceColumn: record_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_key
+		dataType: string
+		lineageTag: 58d9ab70-12c8-461c-a390-a85cc0eb3551
+		sourceLineageTag: vehicle_key
+		summarizeBy: none
+		sourceColumn: vehicle_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_key
+		dataType: string
+		lineageTag: b8443c84-65ee-49d2-8a6b-90a995eab15a
+		sourceLineageTag: geography_key
+		summarizeBy: none
+		sourceColumn: geography_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_premium
+		dataType: double
+		lineageTag: 422ec98b-925e-483b-ad6d-8fc45532a6d6
+		sourceLineageTag: total_premium
+		summarizeBy: sum
+		sourceColumn: total_premium
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_exposure
+		dataType: double
+		lineageTag: 75a1c42d-813a-49ea-b38d-28dcbebb95ee
+		sourceLineageTag: total_exposure
+		summarizeBy: sum
+		sourceColumn: total_exposure
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column zero_exposure
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d2686eec-b754-478e-8cea-b854b2134d54
+		sourceLineageTag: zero_exposure
+		summarizeBy: none
+		sourceColumn: zero_exposure
+
+		annotation SummarizationSetBy = Automatic
+
+	column zero_premium
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 592a48ba-ea00-4025-a6f0-fe7c947c6245
+		sourceLineageTag: zero_premium
+		summarizeBy: none
+		sourceColumn: zero_premium
+
+		annotation SummarizationSetBy = Automatic
+
+	column missing_vehicle_year
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 566a2367-30db-4480-a385-cfce29a580cf
+		sourceLineageTag: missing_vehicle_year
+		summarizeBy: none
+		sourceColumn: missing_vehicle_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_duplicate
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 092f59d7-4083-4693-a43a-b582efb489eb
+		sourceLineageTag: is_duplicate
+		summarizeBy: none
+		sourceColumn: is_duplicate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_insurance = entity
+		mode: directLake
+		source
+			entityName: fact_insurance
+			schemaName: gold
+			expressionSource: 'DirectLake - lh_actuarial'
+

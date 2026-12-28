@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "744a9941eb964a9eb8c0",
+  "position": {
+    "x": 650,
+    "y": 165,
+    "z": 16,
+    "height": 250,
+    "width": 610,
+    "tabOrder": 16
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_claim_type"
+                    }
+                  },
+                  "Property": "claim_type"
+                }
+              },
+              "queryRef": "dim_claim_type.claim_type",
+              "nativeQueryRef": "claim_type",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_claims"
+                    }
+                  },
+                  "Property": "Total Claim Amount"
+                }
+              },
+              "queryRef": "fact_claims.Total Claim Amount",
+              "nativeQueryRef": "Total Claim Amount"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Claim Amount by Category'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a53060bc70199e89d504",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_claim_type"
+              }
+            },
+            "Property": "claim_type"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "5a63a13ec82029c0b739",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_claims"
+              }
+            },
+            "Property": "Total Claim Amount"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

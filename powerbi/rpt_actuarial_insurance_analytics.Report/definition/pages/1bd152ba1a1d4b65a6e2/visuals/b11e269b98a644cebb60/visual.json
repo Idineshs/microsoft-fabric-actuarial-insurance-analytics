@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "b11e269b98a644cebb60",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 24,
+    "height": 285,
+    "width": 610,
+    "tabOrder": 24
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_geography_enriched"
+                    }
+                  },
+                  "Property": "matching_status"
+                }
+              },
+              "queryRef": "dim_geography_enriched.matching_status",
+              "nativeQueryRef": "matching_status",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_insurance"
+                    }
+                  },
+                  "Property": "Total Premium"
+                }
+              },
+              "queryRef": "fact_insurance.Total Premium",
+              "nativeQueryRef": "Total Premium"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Premium by Municipality Matching Status'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "2a130fbd59ad8e3d3356",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_geography_enriched"
+              }
+            },
+            "Property": "matching_status"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "801006f458a21d08b0b0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_insurance"
+              }
+            },
+            "Property": "Total Premium"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

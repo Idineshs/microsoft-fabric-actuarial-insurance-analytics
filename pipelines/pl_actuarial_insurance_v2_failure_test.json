@@ -1,0 +1,59 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "Silver_Invalid_RunID_Test",
+        "description": "Controlled negative test to verify that the Silver notebook rejects an invalid Run ID before processing data or overwriting existing Delta tables.",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.00:15:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "NB_13_ID",
+          "workspaceId": "WORKSPACE_ID",
+          "parameters": {
+            "run_id": {
+              "value": "INVALID_RUN_ID_TEST",
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "Gold_Dependency_Test",
+        "description": "Verify that Gold geography enrichment is skipped when upstream Silver validation fails, preventing downstream processing of invalid data.",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "Silver_Invalid_RunID_Test",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.00:15:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "NB_14_ID",
+          "workspaceId": "WORKSPACE_ID",
+          "parameters": {
+            "run_id": {
+              "value": "INVALID_RUN_ID_TEST",
+              "type": "string"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

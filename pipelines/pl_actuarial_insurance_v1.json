@@ -1,0 +1,94 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "nb_01_bronze_validation",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 120,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "NB_01_ID",
+          "workspaceId": "WORKSPACE_ID",
+          "sessionTag": "actuarial_pipeline_v1"
+        }
+      },
+      {
+        "name": "nb_02_silver_transformation",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "nb_01_bronze_validation",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 120,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "NB_02_ID",
+          "workspaceId": "WORKSPACE_ID",
+          "sessionTag": "actuarial_pipeline_v1"
+        }
+      },
+      {
+        "name": "nb_03_gold_modelling",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "nb_02_silver_transformation",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 120,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "NB_03_ID",
+          "workspaceId": "WORKSPACE_ID",
+          "sessionTag": "actuarial_pipeline_v1"
+        }
+      },
+      {
+        "name": "nb_17_vehicle_dimension_enrichment",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "nb_03_gold_modelling",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "NB_17_ID",
+          "workspaceId": "WORKSPACE_ID"
+        }
+      }
+    ]
+  }
+}

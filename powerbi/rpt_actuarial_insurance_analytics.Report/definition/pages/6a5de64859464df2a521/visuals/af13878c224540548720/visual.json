@@ -1,0 +1,249 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "af13878c224540548720",
+  "position": {
+    "x": 20,
+    "y": 320,
+    "z": 23,
+    "height": 360,
+    "width": 1240,
+    "tabOrder": 23
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_vehicle_enriched"
+                    }
+                  },
+                  "Property": "vehicle_model_clean"
+                }
+              },
+              "queryRef": "dim_vehicle_enriched.vehicle_model_clean",
+              "nativeQueryRef": "Vehicle Model",
+              "displayName": "Vehicle Model"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_insurance"
+                    }
+                  },
+                  "Property": "Total Premium"
+                }
+              },
+              "queryRef": "fact_insurance.Total Premium",
+              "nativeQueryRef": "Total Premium"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_insurance"
+                    }
+                  },
+                  "Property": "Total Exposure"
+                }
+              },
+              "queryRef": "fact_insurance.Total Exposure",
+              "nativeQueryRef": "Total Exposure"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_claims"
+                    }
+                  },
+                  "Property": "Total Claims"
+                }
+              },
+              "queryRef": "fact_claims.Total Claims",
+              "nativeQueryRef": "Total Claims"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_insurance"
+                    }
+                  },
+                  "Property": "Loss Ratio"
+                }
+              },
+              "queryRef": "fact_insurance.Loss Ratio",
+              "nativeQueryRef": "Loss Ratio"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_claims"
+                    }
+                  },
+                  "Property": "Claim Severity"
+                }
+              },
+              "queryRef": "fact_claims.Claim Severity",
+              "nativeQueryRef": "Claim Severity"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_insurance"
+                    }
+                  },
+                  "Property": "Pure Premium"
+                }
+              },
+              "queryRef": "fact_insurance.Pure Premium",
+              "nativeQueryRef": "Pure Premium"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_insurance"
+                  }
+                },
+                "Property": "Total Premium"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Vehicle Model Risk Analysis'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "9e4f185ae9e68e7d3490",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_insurance"
+              }
+            },
+            "Property": "Total Premium"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "794b25f8e6bbe02ec947",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_insurance"
+              }
+            },
+            "Property": "Total Exposure"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2c776135eb7865b7b4ae",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_claims"
+              }
+            },
+            "Property": "Total Claims"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4cdaeaed3b2b467619a0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_insurance"
+              }
+            },
+            "Property": "Loss Ratio"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "df787e305987730015d6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_claims"
+              }
+            },
+            "Property": "Claim Severity"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "41200b4d04d9dd30deb9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_insurance"
+              }
+            },
+            "Property": "Pure Premium"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

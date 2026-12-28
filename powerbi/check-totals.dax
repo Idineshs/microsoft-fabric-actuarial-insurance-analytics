@@ -1,0 +1,13 @@
+EVALUATE
+ROW (
+    "Total Claims", [Total Claims],
+    "Total Claim Amount", [Total Claim Amount],
+    "Claim Severity", [Claim Severity],
+    "Total Premium", [Total Premium],
+    "Total Exposure", [Total Exposure],
+    "Loss Ratio", [Loss Ratio],
+    "Claim Frequency", [Claim Frequency],
+    "Pure Premium", [Pure Premium],
+    "Unknown Vehicle Premium", [Unknown Vehicle Premium],
+    "Unknown Vehicle Premium %", [Unknown Vehicle Premium %]
+)

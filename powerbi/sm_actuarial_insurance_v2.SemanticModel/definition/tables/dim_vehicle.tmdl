@@ -1,0 +1,76 @@
+table dim_vehicle
+	isHidden
+	lineageTag: ac752a02-4447-49ad-8d9e-795be6cfe7bb
+	sourceLineageTag: [gold].[dim_vehicle]
+
+	column vehicle_key
+		dataType: string
+		isHidden
+		lineageTag: f034dc8e-1753-4cda-a8e0-b48191421048
+		sourceLineageTag: vehicle_key
+		summarizeBy: none
+		sourceColumn: vehicle_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 78149e35-38c9-4f18-a15a-dbaa22376d4b
+		sourceLineageTag: vehicle_year
+		summarizeBy: sum
+		sourceColumn: vehicle_year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_model
+		dataType: string
+		isHidden
+		lineageTag: 6f456cb1-b5f2-466a-b97c-31b82477155b
+		sourceLineageTag: vehicle_model
+		summarizeBy: none
+		sourceColumn: vehicle_model
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_group
+		dataType: string
+		isHidden
+		lineageTag: d3f4e99b-aefd-4de5-9613-8dc5127b9375
+		sourceLineageTag: vehicle_group
+		summarizeBy: none
+		sourceColumn: vehicle_group
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_age
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a67267f0-9314-474e-add3-3c3b0eb00dbd
+		sourceLineageTag: vehicle_age
+		summarizeBy: sum
+		sourceColumn: vehicle_age
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_vehicle = entity
+		mode: directLake
+		source
+			entityName: dim_vehicle
+			schemaName: gold
+			expressionSource: 'DirectLake - lh_actuarial'
+
+	changedProperty = IsHidden
+

@@ -1,0 +1,83 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "Bronze_API_Ingestion",
+        "description": "Ingest IBGE states and municipalities from REST API endpoints into the Bronze layer of Microsoft Fabric OneLake. Perform automated validation, retry handling, audit logging and generate a unique Run ID for downstream processing.",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.00:30:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "NB_12_ID",
+          "workspaceId": "WORKSPACE_ID"
+        }
+      },
+      {
+        "name": "Silver_API_Transformation",
+        "description": "Transform raw IBGE JSON files into structured Silver Delta tables. Validate Bronze audit records, reconcile ingestion counts, resolve geographical hierarchies and preserve pipeline lineage using the upstream Run ID.",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "Bronze_API_Ingestion",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.00:30:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "NB_13_ID",
+          "workspaceId": "WORKSPACE_ID",
+          "parameters": {
+            "run_id": {
+              "value": "@json(activity('Bronze_API_Ingestion').output.result.exitValue).run_id",
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "Gold_Geography_Enrichment",
+        "description": "Enrich the Gold geography dimension using validated IBGE Silver reference data. Perform municipality matching, regional enrichment, data quality validation, financial reconciliation and end-to-end pipeline lineage tracking.",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "Silver_API_Transformation",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "NB_14_ID",
+          "workspaceId": "WORKSPACE_ID",
+          "parameters": {
+            "run_id": {
+              "value": "@json(activity('Silver_API_Transformation').output.result.exitValue).run_id",
+              "type": "string"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

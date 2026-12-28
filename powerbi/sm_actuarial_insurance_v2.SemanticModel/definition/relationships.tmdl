@@ -1,0 +1,28 @@
+relationship 015f1384-6ade-a39f-bf55-8069c75b5346
+	fromColumn: fact_insurance.vehicle_key
+	toColumn: dim_vehicle.vehicle_key
+
+relationship 3ffe95d2-1954-a1ce-46db-0403a5612a4b
+	fromColumn: fact_claims.vehicle_key
+	toColumn: dim_vehicle.vehicle_key
+
+relationship 1e702a96-08a3-d30a-b519-ea2c35c5baec
+	fromColumn: fact_insurance.geography_key
+	toColumn: dim_geography_enriched.geography_key
+
+relationship 2ac1f2f4-081f-7929-2c4b-33dd405d09c5
+	fromColumn: fact_claims.geography_key
+	toColumn: dim_geography_enriched.geography_key
+
+relationship 2c0e5ece-df76-913d-023b-dfb67c290a83
+	fromColumn: fact_claims.claim_type_key
+	toColumn: dim_claim_type.claim_type_key
+
+relationship 0b236200-557b-abed-fb8f-59aac4c63cbe
+	fromColumn: fact_insurance.vehicle_key
+	toColumn: dim_vehicle_enriched.vehicle_key
+
+relationship e8079c72-5f9b-a5b2-fc37-36786718ad37
+	fromColumn: fact_claims.vehicle_key
+	toColumn: dim_vehicle_enriched.vehicle_key
+
